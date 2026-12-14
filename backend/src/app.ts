@@ -9,6 +9,7 @@ import { createAdminRouter } from './routes/admin.js';
 import { createAgentRouter, createOpenBotRouter } from './routes/openbot.js';
 import { createRestaurantsRouter } from './routes/restaurants.js';
 import { createTiersRouter } from './routes/tiers.js';
+import { createMcpRouter } from './routes/mcp.js';
 
 export function createApp(repo: DatabaseRepository = createRepository()) {
   const app = express();
@@ -38,6 +39,8 @@ export function createApp(repo: DatabaseRepository = createRepository()) {
   app.use('/api/admin', createAdminRouter(repo));
   app.use('/api/agent', createAgentRouter(repo, agent));
   app.use('/api/openbot', createOpenBotRouter(repo, agent));
+
+  app.use('/mcp', createMcpRouter(repo));
 
   app.use('/api', (_req, res) => res.status(404).json({ error: 'ไม่พบ endpoint' }));
   app.use((err: Error, _req: express.Request, res: express.Response, _next: express.NextFunction) => {

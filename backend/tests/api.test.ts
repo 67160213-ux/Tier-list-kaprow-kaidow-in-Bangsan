@@ -132,6 +132,34 @@ describe('OpenBot tool gateway', () => {
   });
 });
 
+describe('MCP endpoint', () => {
+  const mcp = (body: unknown, headers: Record<string, string> = BOT) =>
+    request(app)
+      .post('/mcp')
+      .set({ ...headers, Accept: 'application/json, text/event-stream', 'Content-Type': 'application/json' })
+      .send(body);
+  const parse = (text: string) => {
+    const line = text.split('\n').find((l) => l.startsWith('data:'));
+    return JSON.parse(line ? line.slice(5) : text);
+  };
+
+  it('rejects without key', async () => {
+    expect((await mcp({ jsonrpc: '2.0', id: 1, method: 'tools/list' }, {})).status).toBe(401);
+  });
+  it('lists 10 tools and calls one', async () => {
+    const list = await mcp({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} });
+    expect(parse(list.text).result.tools).toHaveLength(10);
+    const call = await mcp({
+      jsonrpc: '2.0',
+      id: 2,
+      method: 'tools/call',
+      params: { name: 'check_duplicate_restaurant', arguments: { name: 'กะเพราหมูกรอบซอยสดใส' } },
+    });
+    const out = JSON.parse(parse(call.text).result.content[0].text);
+    expect(out.is_duplicate).toBe(true);
+  });
+});
+
 describe('Nong Krok natural-language agent', () => {
   const chat = (message: string) =>
     request(app).post('/api/agent/chat').set(ADMIN).send({ message, sessionId: 'test-sess' });
