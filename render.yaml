@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: bangsaen-krapao-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN
+        value: https://67160213-ux.github.io
+      - key: ADMIN_ACCESS_TOKEN
+        generateValue: true
+      - key: OPENBOT_API_KEY
+        generateValue: true
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: LLM_PROVIDER
+        value: rule-engine
+      - key: ENABLE_OSM_SEARCH
+        value: "true"
