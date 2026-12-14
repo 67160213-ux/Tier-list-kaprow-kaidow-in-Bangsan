@@ -1,0 +1,49 @@
+{
+  "$schema": "https://openbot.dev/schemas/agent.v1.json",
+  "agent": {
+    "id": "nong-krok",
+    "display_name": "น้องกรอก",
+    "description": "AI Agent ผู้ช่วยค้นหา ตรวจสอบร้านซ้ำ และเพิ่มร้านข้าวกะเพราหมูกรอบไข่ดาวบางแสนเป็น Draft ผ่าน Backend API",
+    "language": "th",
+    "system_prompt_file": "./prompts/nong-krok.system.md"
+  },
+  "llm": {
+    "provider": "${LLM_PROVIDER}",
+    "model": "${LLM_MODEL}",
+    "api_key": "${LLM_API_KEY}",
+    "temperature": 0.2,
+    "supported_providers": ["openai", "gemini", "openrouter", "rule-engine"]
+  },
+  "backend": {
+    "base_url": "${BACKEND_BASE_URL}/api/openbot",
+    "auth": { "type": "header", "header": "x-openbot-key", "value": "${OPENBOT_API_KEY}" },
+    "manifest_endpoint": "GET /manifest",
+    "tool_endpoint": "POST /tools/{toolName}",
+    "tool_request_body": { "sessionId": "<conversation id>", "arguments": "<tool input matching input_schema>" },
+    "chat_endpoint": "POST /chat",
+    "context_endpoint": "GET /sessions/{sessionId}/context"
+  },
+  "memory": {
+    "conversation_context": "server_session",
+    "session_key": "sessionId",
+    "max_turns": 20
+  },
+  "permissions": {
+    "direct_database_access": false,
+    "allowed_tools": [
+      "search_restaurants",
+      "get_restaurant_details",
+      "check_duplicate_restaurant",
+      "create_restaurant_draft",
+      "update_restaurant",
+      "get_restaurant_list",
+      "calculate_restaurant_score",
+      "update_tier",
+      "get_restaurant_map_data",
+      "publish_restaurant"
+    ],
+    "forbidden": ["delete_restaurant", "set_scores", "publish_without_owner_approval"],
+    "requires_owner_approval": ["create_restaurant_draft", "publish_restaurant"]
+  },
+  "tools_schema_source": "GET ${BACKEND_BASE_URL}/api/openbot/tools (canonical input_schema & output_schema for all 10 tools)"
+}

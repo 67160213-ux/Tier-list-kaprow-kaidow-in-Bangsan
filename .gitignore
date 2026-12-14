@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+.env.*.local
+backend/data/runtime-db.json
+backend/data/test-db*.json
+*.log
+.DS_Store
+coverage/
