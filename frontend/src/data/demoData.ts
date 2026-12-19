@@ -1,0 +1,101 @@
+import { Restaurant } from '../types';
+
+/**
+ * Clearly labeled DEMO fallback data.
+ * Displayed only when Supabase is not configured or empty in local preview mode.
+ * Replace with your real personal diary entries via Admin Dashboard or data/restaurants.json.
+ */
+export const DEMO_RESTAURANTS: Restaurant[] = [
+  {
+    id: 'demo-001',
+    slug: 'demo-krapao-station-a',
+    name: '[DEMO] กะเพราหมูกรอบกระทะเหล็ก (ตัวอย่าง A)',
+    area_zone: 'โซนตัวอย่าง: บางแสน',
+    address: 'ข้อมูลตัวอย่างสำหรับทดสอบระบบ (กรุณาเพิ่มร้านจริงผ่าน Admin Dashboard)',
+    latitude: 13.2815,
+    longitude: 100.9242,
+    price_thb: 75,
+    cover_image_url:
+      'https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?auto=format&fit=crop&w=1000&q=80',
+    gallery_urls: [
+      'https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?auto=format&fit=crop&w=1000&q=80',
+    ],
+    visited_date: '2026-12-10',
+    notes:
+      '[ข้อมูลตัวอย่าง Demo] ผัดแห้งพริกแห้งหอมกระทะ หมูกรอบหนังฟู ไข่ดาวเป็ดขอบกรอบไข่แดงเยิ้ม ข้าวหอมมะลิเรียงเม็ดสวย',
+    score_krapao: 9.4,
+    score_crispy_pork: 9.5,
+    score_fried_egg: 9.2,
+    score_rice: 9.0,
+    score_harmony: 9.3,
+    score_value: 8.8,
+    score_cleanliness: 9.0,
+    total_score: 9.27,
+    is_favorite: true,
+    is_demo: true,
+    version: 1,
+    sync_source: 'dashboard',
+    created_at: '2026-12-10T12:00:00.000Z',
+    updated_at: '2026-12-10T12:00:00.000Z',
+  },
+  {
+    id: 'demo-002',
+    slug: 'demo-krapao-charcoal-b',
+    name: '[DEMO] กะเพราเตาถ่านริมหาด (ตัวอย่าง B)',
+    area_zone: 'โซนตัวอย่าง: หาดวอนนภา',
+    address: 'ข้อมูลตัวอย่างสำหรับทดสอบแผนที่และไดอารี่',
+    latitude: 13.2712,
+    longitude: 100.9228,
+    price_thb: 85,
+    cover_image_url:
+      'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=1000&q=80',
+    gallery_urls: [],
+    visited_date: '2026-12-05',
+    notes:
+      '[ข้อมูลตัวอย่าง Demo] ใบกะเพราแดงหอมจัดจ้าน หมูกรอบชิ้นหนาแต่มันแทรกพอดี ปริมาณอิ่มกำลังดี',
+    score_krapao: 9.0,
+    score_crispy_pork: 8.5,
+    score_fried_egg: 8.8,
+    score_rice: 8.5,
+    score_harmony: 8.9,
+    score_value: 8.2,
+    score_cleanliness: 8.5,
+    total_score: 8.68,
+    is_favorite: false,
+    is_demo: true,
+    version: 1,
+    sync_source: 'dashboard',
+    created_at: '2026-12-05T12:00:00.000Z',
+    updated_at: '2026-12-05T12:00:00.000Z',
+  },
+  {
+    id: 'demo-003',
+    slug: 'demo-krapao-jumbo-c',
+    name: '[DEMO] กะเพราจานโตหลังมอ (ตัวอย่าง C)',
+    area_zone: 'โซนตัวอย่าง: หลัง ม.บูรพา',
+    address: 'ข้อมูลตัวอย่างสำหรับทดสอบระบบค้นหาและกรอง',
+    latitude: 13.2858,
+    longitude: 100.9305,
+    price_thb: 60,
+    cover_image_url:
+      'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1000&q=80',
+    gallery_urls: [],
+    visited_date: '2026-11-28',
+    notes:
+      '[ข้อมูลตัวอย่าง Demo] ราคาประหยัด ให้เยอะคุ้มค่ามาก เหมาะกับมื้อเร่งด่วน',
+    score_krapao: 7.8,
+    score_crispy_pork: 7.6,
+    score_fried_egg: 8.0,
+    score_rice: 7.5,
+    score_harmony: 7.8,
+    score_value: 9.5,
+    score_cleanliness: 8.0,
+    total_score: 7.93,
+    is_favorite: false,
+    is_demo: true,
+    version: 1,
+    sync_source: 'dashboard',
+    created_at: '2026-11-28T12:00:00.000Z',
+    updated_at: '2026-11-28T12:00:00.000Z',
+  },
+];

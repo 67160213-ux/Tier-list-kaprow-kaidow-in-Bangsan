@@ -1,18 +1,12 @@
 {
-  "name": "bangsaen-krapao-tier-list",
+  "name": "my-krapao-journey",
   "version": "1.0.0",
   "private": true,
-  "description": "Bangsaen Krapao Tier List (บอร์ดจัดอันดับข้าวกะเพราหมูกรอบไข่ดาวบางแสน) + Nong Krok OpenBot AI Agent",
-  "workspaces": [
-    "frontend",
-    "backend"
-  ],
+  "description": "My Krapao Journey — Personal Food Diary & Restaurant Ranking Website",
   "scripts": {
-    "dev:backend": "npm --prefix backend run dev",
-    "dev:frontend": "npm --prefix frontend run dev",
-    "build:backend": "npm --prefix backend run build",
-    "build:frontend": "npm --prefix frontend run build",
-    "build": "npm run build:backend && npm run build:frontend",
-    "test": "npm --prefix backend run test"
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "test": "npm --prefix frontend run test",
+    "sync:data": "npm --prefix scripts run sync"
   }
 }

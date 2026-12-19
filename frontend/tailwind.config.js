@@ -5,20 +5,20 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Prompt', 'Sarabun', 'system-ui', 'sans-serif'],
+        serif: ['Playfair Display', 'Prompt', 'serif'],
       },
       colors: {
-        arena: {
-          bg: '#090D16',
-          card: '#121929',
-          elevated: '#182236',
-          border: '#23304A',
+        obsidian: {
+          950: '#0C0A09',
+          900: '#161311',
+          850: '#1E1A17',
+          800: '#292420',
+          border: '#332C27',
         },
-        tier: {
-          s: '#FF2E54',
-          a: '#FF8A00',
-          b: '#10B981',
-          c: '#0EA5E9',
-          d: '#8B5CF6',
+        saffron: {
+          400: '#FBBF24',
+          500: '#F59E0B',
+          600: '#D97706',
         },
       },
     },

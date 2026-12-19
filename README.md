@@ -1,22 +1,23 @@
-# 🍳 Bangsaen Krapao Tier List + น้องกรอก AI Agent
+# 🍳 My Krapao Journey
 
-บอร์ดจัดอันดับข้าวกะเพราหมูกรอบไข่ดาวบางแสน — React + TypeScript + Tailwind + dnd-kit + Leaflet / Node.js REST API / Supabase PostgreSQL / OpenBot Agent `nong-krok`
+Personal Food Diary & Restaurant Ranking Website สำหรับบันทึกและจัดอันดับข้าวกะเพราหมูกรอบไข่ดาวส่วนตัว
 
-## Quick start
+## Features
+- **7-Category Weighted Scoring (100%)**: กะเพรา 25% • หมูกรอบ 25% • ไข่ดาว 15% • ข้าว 10% • ความเข้ากัน 10% • ปริมาณ/คุ้มค่า 10% • ความสะอาด/บริการ 5%
+- **Visitor Pages (Read-only)**: Home, My Ranking (Search & Filter), Food Diary, Restaurant Detail, My Map (Leaflet + OpenStreetMap), Best of the Best
+- **Admin Dashboard**: Supabase Auth Login, Add/Edit/Delete, Image Upload to Supabase Storage, GPS Coordinates, JSON Import/Export
+- **GitHub Actions JSON Sync**: Sync `data/restaurants.json` เข้า Supabase พร้อมระบบป้องกันข้อมูลเก่าทับข้อมูลใหม่ (Stale-Overwrite Protection)
+- **Hosting**: GitHub Pages (ไม่ใช้ Vercel)
+
+## Quick Start
 ```powershell
-cd backend;  copy .env.example .env; npm install; npm run dev
-cd frontend; copy .env.example .env; npm install; npm run dev   # open http://localhost:5173
+cd frontend
+copy .env.example .env
+npm install
+npm run dev
 ```
 
 ## Documentation
-1. [Architecture, DFD, ERD, Folder Structure, UI/UX](docs/01-ARCHITECTURE.md)
-2. [API Documentation + Tool Schemas](docs/02-API.md)
-3. [Installation, Env, Supabase, OpenBot, Testing, GitHub Pages](docs/03-SETUP-AND-DEPLOY.md)
-
-| Deliverable | Location |
-|---|---|
-| SQL Schema | `supabase/schema.sql` |
-| OpenBot config / System prompt | `openbot/agent.config.json`, `openbot/prompts/nong-krok.system.md` |
-| Tool schemas & implementation | `backend/src/agent/toolSchemas.ts`, `backend/src/agent/tools.ts` |
-| CI/CD | `.github/workflows/deploy.yml` |
-| Tests | `backend/tests/api.test.ts` |
+- [Architecture, UI/UX, Database & Folder Structure](docs/01-ARCHITECTURE-AND-DESIGN.md)
+- [Setup, Supabase, GitHub Secrets, Pages Deploy, Testing & Checklist](docs/02-SETUP-AND-DEPLOY-GUIDE.md)
+- [Supabase SQL Schema](supabase/schema.sql)

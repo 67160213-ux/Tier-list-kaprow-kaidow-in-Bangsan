@@ -1,4 +1,4 @@
-name: CI & Deploy to GitHub Pages
+name: Test, Build & Deploy to GitHub Pages
 
 on:
   push:
@@ -16,48 +16,38 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
+  test-and-build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Backend install, typecheck & test
-        working-directory: backend
-        run: |
-          npm install
-          npx tsc --noEmit
-          npm test
-      - name: Frontend build check
+      - name: Install frontend dependencies
         working-directory: frontend
-        run: |
-          npm install
-          npm run build
+        run: npm install
+      - name: Run automated tests (Vitest)
+        working-directory: frontend
+        run: npm test
+      - name: Typecheck & Build production bundle
+        working-directory: frontend
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || secrets.SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_BASE_PATH: ./
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: frontend/dist
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: test
+    needs: test-and-build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Build frontend
-        working-directory: frontend
-        env:
-          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
-          VITE_BASE_PATH: ./
-        run: |
-          npm install
-          npm run build
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: frontend/dist
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -1,15 +1,13 @@
 import React from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
-import { AddRestaurantPage } from './pages/AddRestaurantPage';
-import { AdminDashboardPage } from './pages/AdminDashboardPage';
-import { AiAssistantPage } from './pages/AiAssistantPage';
-import { DirectoryPage } from './pages/DirectoryPage';
+import { AdminPage } from './pages/AdminPage';
+import { BestOfBestPage } from './pages/BestOfBestPage';
+import { DetailPage } from './pages/DetailPage';
+import { DiaryPage } from './pages/DiaryPage';
 import { HomePage } from './pages/HomePage';
 import { MapPage } from './pages/MapPage';
-import { RestaurantDetailPage } from './pages/RestaurantDetailPage';
-import { SettingsPage } from './pages/SettingsPage';
-import { TierBoardPage } from './pages/TierBoardPage';
+import { RankingPage } from './pages/RankingPage';
 
 export const App: React.FC = () => {
   return (
@@ -17,15 +15,12 @@ export const App: React.FC = () => {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/board" element={<TierBoardPage />} />
-          <Route path="/restaurants" element={<DirectoryPage />} />
-          <Route path="/restaurants/:id" element={<RestaurantDetailPage />} />
+          <Route path="/ranking" element={<RankingPage />} />
+          <Route path="/diary" element={<DiaryPage />} />
+          <Route path="/restaurant/:id" element={<DetailPage />} />
           <Route path="/map" element={<MapPage />} />
-          <Route path="/add" element={<AddRestaurantPage />} />
-          <Route path="/edit/:id" element={<AddRestaurantPage />} />
-          <Route path="/assistant" element={<AiAssistantPage />} />
-          <Route path="/admin" element={<AdminDashboardPage />} />
-          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/best" element={<BestOfBestPage />} />
+          <Route path="/admin" element={<AdminPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
